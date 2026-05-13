@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Study Sessions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>View Study Sessions</h1>
+        <p>Review, complete, or delete study sessions</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add-session">Add Study Session</a>
+        <a href="/view-sessions">View Sessions</a>
+    </nav>
+
+    <main class="container">
+
+        {% if sessions %}
+
+            {% for session in sessions %}
+
+                <section class="card">
+
+                    <h2>{{ session.course }}</h2>
+
+                    <p><strong>Topic:</strong> {{ session.topic }}</p>
+                    <p><strong>Date:</strong> {{ session.date }}</p>
+                    <p><strong>Time:</strong> {{ session.time }}</p>
+                    <p><strong>Location:</strong> {{ session.location }}</p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if session.completed %}
+                            <span class="completed-status">Completed</span>
+                        {% else %}
+                            <span class="not-completed-status">Not Completed</span>
+                        {% endif %}
+                    </p>
+
+                    {% if not session.completed %}
+                        <a href="/complete-session/{{ loop.index0 }}" class="complete-button">
+                            Mark Completed
+                        </a>
+                    {% endif %}
+
+                    <a href="/delete-session/{{ loop.index0 }}" class="delete-button">
+                        Delete Session
+                    </a>
+
+                </section>
+
+            {% endfor %}
+
+        {% else %}
+
+            <section class="card">
+                <h2>No Study Sessions Yet</h2>
+                <p>No sessions have been added. Add a new study session to see it listed here.</p>
+                <a href="/add-session" class="button">Add New Session</a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Study Scheduler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Campus Study Scheduler</h1>
+        <p>Organize and manage study sessions efficiently</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add-session">Add Study Session</a>
+        <a href="/view-sessions">View Sessions</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Welcome</h2>
+
+            <p>
+                Campus Study Scheduler helps students create, manage, complete,
+                and delete study sessions for their courses.
+            </p>
+
+            <p>
+                This software system was developed using Flask, MongoDB,
+                HTML, CSS, and JavaScript.
+            </p>
+
+            <a href="/add-session" class="button">Add Study Session</a>
+            <a href="/view-sessions" class="button">View Sessions</a>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="stat-card">
+                <h3>Total Sessions</h3>
+                <p>{{ total_sessions }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{ completed_sessions }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{ pending_sessions }}</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
